@@ -173,7 +173,7 @@ docs-governance/
 python3 -m unittest discover -s tests -v
 ```
 
-19 个用例覆盖基线棘轮与剪枝、结构项永不入账、锚点解析、中文命名豁免、归档免体量、ASCII 冒号、真源重复、`archive_doc.py` 的移动/时间戳/索引/拒写/幂等/`--dry-run`。CI 在 3.9 与 3.12 上跑一遍。
+19 个用例覆盖基线棘轮与剪枝、结构项永不入账、锚点解析、中文命名豁免、归档免体量、ASCII 冒号、真源重复、`archive_doc.py` 的移动/时间戳/索引/拒写/幂等/`--dry-run`。CI 在 3.9（ubuntu-22.04）与 3.12 上各跑一遍。
 
 ## 来历
 
