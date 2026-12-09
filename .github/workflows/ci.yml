@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Smoke test on a fixture repo
+        run: |
+          set -e
+          rm -rf /tmp/dg-smoke && mkdir -p /tmp/dg-smoke/docs/archive
+          printf '# demo\n' > /tmp/dg-smoke/README.md
+          printf '# index\n\n- [Status](STATUS.md)\n' > /tmp/dg-smoke/docs/README.md
+          printf '# Status\n\n> 读者：x ｜ 更新：2026-12-09 ｜ 真源：status\n> 30 秒：x\n' > /tmp/dg-smoke/docs/STATUS.md
+          python3 scripts/init_docs_gov.py --root /tmp/dg-smoke
+          python3 scripts/docs_lint.py --root /tmp/dg-smoke
